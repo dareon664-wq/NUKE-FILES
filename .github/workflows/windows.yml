@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -22,8 +22,16 @@ jobs:
         run: |
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - uses: actions/upload-artifact@v4
-        with:
-          name: NukeFiles-Setup
-          path: release/NukeFiles-Setup.exe
-          if-no-files-found: error
+      - name: Publish standalone EXE
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v0.1.0"
+          gh release view $tag --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag release/NukeFiles-Setup.exe --clobber --repo $env:GITHUB_REPOSITORY
+          } else {
+            gh release create $tag release/NukeFiles-Setup.exe --target $env:GITHUB_SHA --title "NUKE FILES 0.1.0" --notes "Preview Windows installer. Permanent deletion; test with disposable files first." --repo $env:GITHUB_REPOSITORY
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

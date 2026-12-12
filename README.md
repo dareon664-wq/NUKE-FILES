@@ -14,7 +14,7 @@ The application accepts multiple explicit paths on its command line. The initial
 
 ## Build / install
 
-The Windows workflow builds and uploads NukeFiles-Setup.exe as an Actions artifact. Download the artifact from a successful run, extract it, and run the installer. On Windows 11 look under Show more options.
+Download NukeFiles-Setup.exe directly from the [Releases page](https://github.com/dareon664-wq/NUKE-FILES/releases). No ZIP extraction is required. Run the installer. On Windows 11 look under Show more options.
 
 For development: install Python 3.12, run pip install -r requirements.txt, then python nuke_files.py followed by one or more absolute test paths.
 
